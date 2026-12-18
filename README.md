@@ -157,3 +157,7 @@ npm run check       # syntax-check every JS file
 npm run test:api    # API and security tests on a separate port
 npm run build:mac   # build the Mac app
 ```
+
+## License
+
+[MIT](LICENSE)
