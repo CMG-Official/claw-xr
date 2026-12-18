@@ -25,6 +25,34 @@ Claw turns your Mac into something like Android XR or a Meta Quest without the h
 
 ## Install and run
 
+### Let your coding agent install it
+
+Paste this into Claude Code (or any coding agent that can run commands on your Mac):
+
+```text
+Install Claw from https://github.com/CMG-Official/claw-xr on this Mac and get it running.
+
+1. Check the requirements and tell me about anything missing instead of guessing:
+   - macOS 13 or later (`sw_vers`)
+   - Node.js 20 or later (`node --version`); if it's missing, offer to install it with Homebrew
+   - Claude Code installed and signed in (`claude --version`; if `claude -p "say ok"` fails, ask me to run `claude` and sign in)
+   - Xcode Command Line Tools (`xcode-select -p`); if they're missing, run `xcode-select --install` and wait for me
+2. Clone the repo into ~/claw-xr (not into an iCloud-synced folder such as ~/Documents or ~/Desktop) and cd into it.
+   If ~/claw-xr already exists, run `git pull` there instead.
+3. Run `npm run check` and then `npm run test:api`. Both must pass. Don't run `CLAW_TEST_CLAUDE=1`; it costs money.
+4. Build the Mac app with `./mac/build.sh`. It installs to ~/Applications/Claw.app. If a Claw is already running,
+   ask me before replacing it.
+5. Open it with `open ~/Applications/Claw.app`, then tell me to allow Camera, Microphone and Speech Recognition when
+   macOS asks, and that ⌃⌥Space shows or hides Claw.
+6. If I'd rather use Chrome than the app: run `npm start` in the background and tell me to open
+   http://localhost:4747 in Chrome and press Start Claw.
+
+Don't change any code, don't run anything with sudo, and don't delete files (move them to the Trash).
+When you're done, tell me what you installed, the test results, and where the log is (~/Library/Logs/Claw.log).
+```
+
+### Or install it yourself
+
 ```bash
 git clone https://github.com/CMG-Official/claw-xr.git
 cd claw-xr
