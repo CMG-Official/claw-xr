@@ -1,0 +1,16 @@
+{
+  "name": "claw-xr",
+  "version": "1.0.0",
+  "description": "Claw — a hand-tracked, voice-driven spatial computer for macOS, powered by your Claude Code",
+  "private": true,
+  "type": "commonjs",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "check": "node scripts/check.js",
+    "test:api": "node scripts/api-test.js",
+    "build:mac": "./mac/build.sh"
+  },
+  "engines": { "node": ">=20" },
+  "os": ["darwin"]
+}

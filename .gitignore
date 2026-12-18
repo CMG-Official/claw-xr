@@ -1,0 +1,8 @@
+# Your files: attachments, camera frames and anything Claude Code wrote
+workspace/
+node_modules/
+dist/
+*.app
+*.log
+.DS_Store
+.env

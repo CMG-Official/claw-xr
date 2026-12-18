@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claw</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <video id="cam" autoplay playsinline muted></video>
+  <div id="glow"></div>
+  <div id="panels-back"></div>
+  <canvas id="person"></canvas>
+  <canvas id="person-gl"></canvas>
+  <div id="panels"></div>
+  <div id="trash"><span>🗑</span><b>Release to close</b></div>
+
+  <div id="topbar">
+    <span class="pill" id="st-hand"><i></i><span>Hand</span></span>
+    <span class="pill" id="st-mic"><i></i>Voice</span>
+    <span class="pill" id="st-ai"><i></i>Claude Code</span>
+    <button class="pill toggle" id="tts-toggle" data-tap>🔊 Replies aloud</button>
+  </div>
+
+  <div id="look" hidden>
+    <div class="look-pill"><span class="spark">✦</span> Look <span class="sub">— ask about what you see</span><button id="look-close" data-tap>×</button></div>
+    <div class="look-cap"><div id="look-q"></div><div id="look-a"></div></div>
+  </div>
+
+  <div id="voicebar">
+    <div id="caption"></div>
+    <canvas id="wave" width="420" height="56"></canvas>
+    <div id="sysbar">
+      <button id="sys-home" class="sysbtn" data-tap title="Home">⌂</button>
+      <button id="sys-talk" class="sysbtn" data-tap title="Talk">🎙</button>
+      <button id="sys-kbd" class="sysbtn" data-tap title="Keyboard">⌨</button>
+      <span id="chips"></span>
+    </div>
+  </div>
+
+  <div id="ghost" hidden>New window</div>
+  <div id="cursors"></div>
+  <div id="toast"></div>
+
+  <section id="start">
+    <div class="card">
+      <h1>Claw</h1>
+      <p class="sub">Apps that float in your room, run by your hands and voice. The brains are your own Claude Code.</p>
+      <ul class="howto">
+        <li><b>Point</b> to aim. <b>Pinch</b> to tap, or pinch and move to drag.</li>
+        <li><b>Pinch a panel's bar</b> to move it; <b>throw it</b> sideways to close it.</li>
+        <li><b>Grab a panel with both hands</b> and pull apart to resize it.</li>
+        <li><b>Pinch-drag</b> inside a list or map to scroll / pan. <b>Two fingers up</b> also scrolls.</li>
+        <li><b>Open palm</b> (hold) opens Home. <b>Make a fist</b> (hold) to talk.</li>
+        <li>Pinch a text box to get the <b>floating keyboard</b>.</li>
+        <li><b>Pinch with both hands in empty space and pull apart</b> to draw a new window.</li>
+        <li>Say <b>“Claw, …”</b>: “play lofi on YouTube”, “where is the Eiffel Tower”, “what am I holding?”, “take a note buy milk”.</li>
+      </ul>
+      <button id="start-btn">Start Claw</button>
+      <p class="fine">Needs camera + microphone. Best in Chrome. Speech-to-text is done by the browser's speech service.</p>
+    </div>
+  </section>
+
+  <script type="module" src="/js/main.js"></script>
+</body>
+</html>
